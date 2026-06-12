@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexisChain - Premium CEX/DEX Hybrid Matrix</title>
+    <style>
+        /* CORE SYSTEM PALETTE & ROOT ARCHITECTURE */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: #050709; color: #f0f3f6; padding-bottom: 70px; font-size: 13px; -webkit-font-smoothing: antialiased; }
+        
+        /* PREMIUM APEX NAVIGATION HEADER */
+        header { background-color: #0b0e11; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #1e2226; position: sticky; top: 0; z-index: 1000; }
+        .brand-wrapper { display: flex; align-items: center; gap: 8px; }
+        .logo-mark { background: linear-gradient(135deg, #f0b90b 0%, #df9b00 100%); width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: 900; font-size: 14px; box-shadow: 0 0 10px rgba(240,185,11,0.2); }
+        .logo-text { font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; }
+        .logo-text span { color: #f0b90b; }
+        .header-meta { display: flex; align-items: center; gap: 10px; }
+        .uid-badge { background-color: #1a1f26; border: 1px solid #2b3139; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; color: #b7bdc6; }
+        .lang-select { background-color: #181a20; color: #fff; border: 1px solid #2b2f36; padding: 5px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; outline: none; }
+
+        /* REAL-TIME MARKET BAR FEED */
+        .ticker-feed { background-color: #0f1115; display: flex; justify-content: space-between; padding: 10px 16px; font-size: 11px; border-bottom: 1px solid #1e2226; overflow-x: auto; gap: 20px; -webkit-overflow-scrolling: touch; }
+        .ticker-feed::-webkit-scrollbar { display: none; }
+        .ticker-node { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .ticker-node .pair { color: #b7bdc6; font-weight: 500; }
+        .price-up { color: #0ecb81; font-weight: 700; }
+        .price-down { color: #f6465d; font-weight: 700; }
+
+        /* SPA MATRIX STRUCTURAL ROUTING */
+        .app-view { display: none; width: 100%; animation: viewFade 0.2s ease-in-out; }
+        .app-view.active-view { display: block; }
+        @keyframes viewFade { from { opacity: 0; } to { opacity: 1; } }
+
+        /* UNIVERSAL SCREEN WRAPPER */
+        .viewport-container { max-width: 480px; margin: 0 auto; padding: 16px; }
+
+        /* SCREEN 1: HYBRID DASHBOARD HOME INTERFACE */
+        .hero-banner { background: linear-gradient(135deg, rgba(240,185,11,0.15) 0%, rgba(11,14,17,0) 100%); border: 1px solid rgba(240,185,11,0.2); border-radius: 12px; padding: 16px; margin-bottom: 16px; text-align: left; }
+        .hero-banner h1 { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+        .hero-banner p { font-size: 12px; color: #b7bdc6; line-height: 1.4; }
+        .matrix-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+        .matrix-card { background-color: #111417; border: 1px solid #1e2226; border-radius: 8px; padding: 12px 4px; text-align: center; cursor: pointer; transition: transform 0.1s; }
+        .matrix-card:active { transform: scale(0.96); }
+        .matrix-icon { font-size: 20px; margin-bottom: 6px; }
+        .matrix-label { font-size: 10px; font-weight: 600; color: #eaecef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .portal-container { background-color: #111417; border: 1px solid #1e2226; border-radius: 12px; padding: 16px; margin-bottom: 12px; text-align: left; }
+        .portal-container h3 { font-size: 13px; font-weight: 700; color: #ffffff; margin-bottom: 12px; border-left: 3px solid #f0b90b; padding-left: 8px; }
+        .split-actions { display: flex; gap: 10px; }
+        .action-trigger { flex: 1; padding: 12px; border-radius: 6px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; color: #fff; text-transform: uppercase; }
+        .action-trigger.inward { background-color: #0ecb81; }
+        .action-trigger.outward { background-color: #f6465d; }
+        .badge-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+        .network-badge { background-color: #1e2226; color: #b7bdc6; font-size: 10px; padding: 3px 6px; border-radius: 4px; font-weight: 700; }
+
+        /* SCREEN 2: CLEAN SIGN UP GATEWAYS */
+        .form-alignment-wrapper { display: flex; justify-content: center; align-items: center; min-height: 75vh; }
+        .identity-card { width: 100%; max-width: 400px; background-color: #111417; border: 1px solid #1e2226; border-radius: 16px; padding: 24px; text-align: left; }
+        .identity-card h2 { font-size: 22px; color: #fff; margin-bottom: 4px; font-weight: 800; }
+        .identity-card .subtitle { font-size: 12px; color: #b7bdc6; margin-bottom: 20px; }
+        .input-group { margin-bottom: 14px; }
+        .input-group label { display: block; font-size: 12px; color: #b7bdc6; margin-bottom: 6px; font-weight: 500; }
+        .input-group input { width: 100%; background-color: #181a20; border: 1px solid #2b3139; padding: 12px; border-radius: 8px; color: #fff; font-size: 14px; outline: none; }
+        .input-group input:focus { border-color: #f0b90b; }
+        .otp-wrapper { display: flex; gap: 8px; }
+        .otp-wrapper input { flex: 1.4; }
+        .otp-trigger { flex: 1; background-color: #1e2226; color: #f0b90b; border: 1px solid #f0b90b; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .gate-error { display: none; background-color: rgba(246,70,93,0.1); border-left: 3px solid #f6465d; padding: 10px; color: #f6465d; font-size: 11px; font-weight: 700; margin-bottom: 14px; border-radius: 4px; }
+        .gate-success { display: none; background-color: rgba(14,203,129,0.1); border-left: 3px solid #0ecb81; padding: 10px; color: #0ecb81; font-size: 11px; font-weight: 700; margin-bottom: 14px; border-radius: 4px; }
+        .master-submit { width: 100%; background-color: #f0b90b; color: #000; padding: 14px; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+
+        /* SCREEN 3: HIGH PERFORMANCE INTERACTIVE TRADING DESK */
+        .desk-split-layout { display: flex; gap: 12px; align-items: stretch; margin-bottom: 14px; }
+        .desk-left-panel { flex: 1.1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+        .desk-right-panel { flex: 0.9; background-color: #111417; border: 1px solid #1e2226; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+        .desk-header-stats { background-color: #111417; border: 1px solid #1e2226; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+        .desk-header-stats .pair-title { font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+        .desk-header-stats .stats-row { display: flex; justify-content: space-between; font-size: 10px; color: #b7bdc6; }
+        .desk-header-stats .stats-row span strong { color: #fff; }
+        .chart-viewport-box { background-color: #111417; border: 1px solid #1e2226; border-radius: 12px; padding: 8px; height: 170px; overflow: hidden; position: relative; }
+        #tradingview-canvas { width: 100%; height: 100%; border-radius: 6px; background-color: #0d1013; }
+        .mini-input-field { margin-bottom: 8px; }
+        .mini-input-field label { display: block; font-size: 10px; color: #b7bdc6; margin-bottom: 4px; font-weight: 500; }
+        .mini-input-field input { width: 100%; background-color: #181a20; border: 1px solid #2b3139; padding: 8px; border-radius: 6px; color: #fff; font-size: 12px; outline: none; text-align: center; }
+        .desk-leverage-bar { display: flex; gap: 6px; margin-bottom: 12px; }
+        .desk-lev-toggle { flex: 1; background-color: #181a20; border: 1px solid #2b3139; color: #fff; padding: 6px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .desk-lev-toggle.active-lev { background-color: #f0b90b; color: #000; border-color: #f0b90b; }
+        .desk-execution-grid { display: flex; flex-direction: column; gap: 6px; }
+        .desk-exec-btn { width: 100%; padding: 10px; border-radius: 6px; border: none; font-weight: 700; font-size: 12px; color: #fff; cursor: pointer; text-transform: uppercase; }
+        .desk-exec-btn.long { background-color: #0ecb81; }
+        .desk-exec-btn.short { background-color: #f6465d; }
+
+        /* LIVE REAL-TIME TRADING LEDGER ENGINE */
+        .ledger-interface-box { background-color: #111417; border: 1px solid #1e2226; border-radius: 12px; padding: 12px; overflow: hidden; }
+        .ledger-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid #1e2226; }
+        .ledger-header-row h4 { font-size: 12px; font-weight: 700; color: #fff; }
+        .ledger-close-action { background-color: rgba(246,70,93,0.15); color: #f6465d; border: 1px solid #f6465d; padding: 4px 10px; border-radius: 4px; font-size: 10px; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+        .ledger-scroll-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .ledger-table-data { width: 100%; border-collapse: collapse; text-align: left; font-size: 11px; white-space: nowrap; }
+        .ledger-table-data th { color: #b7bdc6; padding: 6px 8px; font-weight: 500; border-bottom: 1px solid #1e2226; }
+        .ledger-table-data td { padding: 10px 8px; border-bottom: 1px solid #1e2226; color: #eaecef; }
+
+        /* SCREEN 4: DETAILED POSITIONS MONITORING TERMINAL */
